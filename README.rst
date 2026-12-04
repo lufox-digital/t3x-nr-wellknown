@@ -1,8 +1,8 @@
 .. SPDX-License-Identifier: GPL-2.0-or-later
-.. SPDX-FileCopyrightText: Netresearch DTT GmbH
+.. SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ============================
-Netresearch: Well-Known
+Lufox: Well-Known
 ============================
 
 Serve the well-known resources a TYPO3 site should provide, from per-site
@@ -51,7 +51,7 @@ Requirements on the web server
 
 The static files must be reachable under ``/.well-known/`` and absent paths must
 fall through to TYPO3 so the ``change-password`` middleware is reached. In the
-Netresearch ``t3re`` runtime the nginx block must read::
+Lufox ``t3re`` runtime the nginx block must read::
 
     location ^~ /.well-known/ {
         try_files $uri $uri/ @t3frontend;
@@ -68,7 +68,7 @@ value is optional; a resource is emitted only when its required fields are set::
 
     wellknown:
       security:
-        contacts: ["mailto:security@netresearch.de"]   # >=1 required to emit
+        contacts: ["mailto:security@lufox.de"]   # >=1 required to emit
         policy: "https://www.netresearch.de/security-policy"
         preferredLanguages: ["de", "en"]
         expiresMonths: 6                               # default 6, minimum 1
@@ -105,7 +105,7 @@ flip to *met*, the out-of-scope ones stay correctly *not applicable*, and
 Architecture and security
 =========================
 
-`docs/SECURITY-ASSURANCE.md <https://github.com/netresearch/t3x-nr-wellknown/blob/main/docs/SECURITY-ASSURANCE.md>`__ describes the
+`docs/SECURITY-ASSURANCE.md <https://github.com/lufox-digital/t3x-nr-wellknown/blob/main/docs/SECURITY-ASSURANCE.md>`__ describes the
 components, actors and data flows, what the extension does and does not
 guarantee in terms of security, its trust boundaries, and how it counters common
 weaknesses.
@@ -113,17 +113,17 @@ weaknesses.
 Governance and policies
 =======================
 
-This extension follows the organisation-wide Netresearch policies:
+This extension follows the organisation-wide Lufox policies:
 
-- `Governance <https://github.com/netresearch/.github/blob/main/GOVERNANCE.md>`__: ownership, roles, how decisions are made and conflicts resolved.
-- `Roadmap <https://github.com/netresearch/.github/blob/main/ROADMAP.md>`__: planned and excluded work for the next twelve months.
-- `Handling of dependency and code analysis findings <https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings>`__: which vulnerability, licence and static-analysis findings must be fixed, by when, and how exceptions are recorded.
-- `Secret management <https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management>`__: where CI and release credentials are stored, who may use them, how committed secrets are detected, and when secrets are rotated.
-- `Access roster <https://github.com/netresearch/.github/blob/main/docs/access-roster.md>`__: the people and teams with administrative or write access to this repository.
+- `Governance <https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md>`__: ownership, roles, how decisions are made and conflicts resolved.
+- `Roadmap <https://github.com/lufox-digital/.github/blob/main/ROADMAP.md>`__: planned and excluded work for the next twelve months.
+- `Handling of dependency and code analysis findings <https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings>`__: which vulnerability, licence and static-analysis findings must be fixed, by when, and how exceptions are recorded.
+- `Secret management <https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management>`__: where CI and release credentials are stored, who may use them, how committed secrets are detected, and when secrets are rotated.
+- `Access roster <https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md>`__: the people and teams with administrative or write access to this repository.
 
 Checks that run on every pull request in this repository:
 
-- ``.github/workflows/checks.yml``: Composer Audit (fails on any advisory for an installed package; ``composer.json`` lists no ``config.audit.ignore`` exceptions) and Opengrep SAST (fails a pull request as the `organisation rule <https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast>`__ sets out), both through ``typo3-ci-workflows``' ``security.yml``; Dependency Review (fails on newly added dependencies with a vulnerability of severity high or higher); PHP License Audit (``license-check.yml``, fails when ``composer licenses`` reports a dependency licence of ``SSPL``, ``BSL`` or ``BUSL``, or an ``SSPL-`` or ``BUSL-`` identifier of any version; ``BSL-1.0`` passes); CodeQL with language auto-detection, which finds no JavaScript or Go here and analyses the workflow files (CodeQL has no PHP analysis; PHPStan and Opengrep cover the PHP code); Betterleaks secret scanning; zizmor for the workflow files (reported to code scanning, not blocking); ``pr-quality`` (the pull request size check, and the automatic approval of pull requests that maintainers open); the aggregate gate ``All security checks``, which fails when any of these jobs fails. The fuzz job finds no ``Build/phpunit.xml`` and is skipped. The OpenSSF Scorecard job runs only on pushes to ``main`` and on the weekly schedule.
+- ``.github/workflows/checks.yml``: Composer Audit (fails on any advisory for an installed package; ``composer.json`` lists no ``config.audit.ignore`` exceptions) and Opengrep SAST (fails a pull request as the `organisation rule <https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast>`__ sets out), both through ``typo3-ci-workflows``' ``security.yml``; Dependency Review (fails on newly added dependencies with a vulnerability of severity high or higher); PHP License Audit (``license-check.yml``, fails when ``composer licenses`` reports a dependency licence of ``SSPL``, ``BSL`` or ``BUSL``, or an ``SSPL-`` or ``BUSL-`` identifier of any version; ``BSL-1.0`` passes); CodeQL with language auto-detection, which finds no JavaScript or Go here and analyses the workflow files (CodeQL has no PHP analysis; PHPStan and Opengrep cover the PHP code); Betterleaks secret scanning; zizmor for the workflow files (reported to code scanning, not blocking); ``pr-quality`` (the pull request size check, and the automatic approval of pull requests that maintainers open); the aggregate gate ``All security checks``, which fails when any of these jobs fails. The fuzz job finds no ``Build/phpunit.xml`` and is skipped. The OpenSSF Scorecard job runs only on pushes to ``main`` and on the weekly schedule.
 - ``.github/workflows/ci.yml``: PHP lint on PHP 8.2 to 8.6; code style (PHP-CS-Fixer, ``Build/.php-cs-fixer.dist.php``) and Rector (``Build/rector.php``) on PHP 8.2; PHPStan (level 10, ``Build/phpstan.neon``), unit tests and functional tests (SQLite) on PHP 8.2 to 8.6 with TYPO3 ^12.4, ^13.4 and ^14.3; the advisory ``PHPStan (unpinned PHPUnit)`` job, which analyses one cell once more against the PHPUnit the matrix resolves. Fractor is not part of the CI run, and there is no ``Documentation/`` directory to render. The aggregate gate ``ci / All CI checks`` fails when any of these jobs fails.
-- ``.github/workflows/check-template-drift.yml``: Template drift fails when a file governed by the ``typo3-extension`` template of ``netresearch/.github`` differs from it; ``.github/template.yaml`` records the template and the intentional drift (``ci.yml`` and ``release.yml``).
-- ``.github/workflows/labeler.yml`` (``pull_request_target``) applies labels from ``.github/labeler.yml``, ``.github/workflows/community.yml`` (``pull_request_target`` and ``issues``) greets first-time contributors and also runs a daily stale and lock job, and ``.github/workflows/auto-merge-deps.yml`` (``pull_request_target``) handles pull requests from Renovate and Dependabot. All three call shared workflows in ``netresearch/.github`` that run no pull request code.
+- ``.github/workflows/check-template-drift.yml``: Template drift fails when a file governed by the ``typo3-extension`` template of ``lufox-digital/.github`` differs from it; ``.github/template.yaml`` records the template and the intentional drift (``ci.yml`` and ``release.yml``).
+- ``.github/workflows/labeler.yml`` (``pull_request_target``) applies labels from ``.github/labeler.yml``, ``.github/workflows/community.yml`` (``pull_request_target`` and ``issues``) greets first-time contributors and also runs a daily stale and lock job, and ``.github/workflows/auto-merge-deps.yml`` (``pull_request_target``) handles pull requests from Renovate and Dependabot. All three call shared workflows in ``lufox-digital/.github`` that run no pull request code.
