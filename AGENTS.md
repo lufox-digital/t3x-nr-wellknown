@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- FOR AI AGENTS - Human readability is a side effect, not a goal -->
 
 # AGENTS.md
@@ -38,7 +38,7 @@ Without `-n`, the runner's `cgl`, `rector` and `fractor` suites rewrite files; `
 
 `Build/Scripts/runTests.sh` is the bootstrap stub of `netresearch/typo3-ci-workflows`; the runner comes from the package and is linked into `.build/bin`. It runs the suites in Docker against a chosen PHP version (`-p 8.5`; use the PHP version the dependencies were installed with) and picks up `Build/UnitTests.xml`, `Build/FunctionalTests.xml`, `Build/phpstan.neon`, `Build/rector.php`, `Build/fractor.php` and `Build/.php-cs-fixer.dist.php`, reporting a notice for each non-standard location. Its `-s lint` runs `php -l` over every PHP file outside the generated directories (`.build`, `public`, `var` and others).
 
-CI (`.github/workflows/ci.yml`) runs lint, code style, PHPStan, Rector, unit and functional tests (SQLite) through `netresearch/typo3-ci-workflows`; it does not run Fractor. `.github/workflows/checks.yml` runs the security checks listed in README.rst under "Governance and policies".
+CI (`.github/workflows/ci.yml`) runs lint, code style, PHPStan, Rector, unit and functional tests (SQLite) through `lufox-digital/typo3-ci-workflows`; it does not run Fractor. `.github/workflows/checks.yml` runs the security checks listed in README.rst under "Governance and policies".
 
 ## File map
 

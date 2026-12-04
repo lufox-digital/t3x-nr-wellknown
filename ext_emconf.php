@@ -4,7 +4,7 @@
  * This file is part of the package netresearch/nr-wellknown.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  *
  * For the full copyright and license information, please read the
  * LICENSE file that was distributed with this source code.
@@ -14,9 +14,9 @@ $EM_CONF['nr_wellknown'] = [
     'title'          => 'Well-Known Resources',
     'description'    => 'Serve the well-known resources a site should provide (security.txt, change-password, gpc.json, llms.txt, agent-skills.json) from per-site configuration.',
     'category'       => 'fe',
-    'author'         => 'Team der Netresearch DTT GmbH',
+    'author'         => 'Team der Lufox Digital GmbH',
     'author_email'   => '',
-    'author_company' => 'Netresearch DTT GmbH',
+    'author_company' => 'Lufox Digital GmbH',
     'state'          => 'beta',
     'version'        => '0.1.0',
     'constraints'    => [

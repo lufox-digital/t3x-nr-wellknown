@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Architecture and security assurance
 
-This document describes the architecture of `nr_wellknown`, what users can and cannot expect from it in terms of security, its threat model and trust boundaries, and how it counters common weaknesses. Every statement refers to the code at the commit that contains this file. Vulnerabilities are reported as described in the organisation's [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md).
+This document describes the architecture of `nr_wellknown`, what users can and cannot expect from it in terms of security, its threat model and trust boundaries, and how it counters common weaknesses. Every statement refers to the code at the commit that contains this file. Vulnerabilities are reported as described in the organisation's [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md).
 
 Where a statement depends on TYPO3 itself, it was checked against TYPO3 14.3.7, the version Composer resolved for `typo3/cms-core: ^12.4 || ^13.4 || ^14.3` on 2026-09-30 (the repository tracks no `composer.lock`).
 
@@ -100,6 +100,6 @@ The extension handles no secrets, no personal data and no authentication. What i
 
 ## Verification
 
-The checks listed in README.rst under "Governance and policies" run on every pull request: PHPStan at level 10, Opengrep, CodeQL for the workflow files, Composer Audit, Dependency Review, Betterleaks, zizmor, and the unit and functional test suites. Findings are handled as described in the organisation's [policy for dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings).
+The checks listed in README.rst under "Governance and policies" run on every pull request: PHPStan at level 10, Opengrep, CodeQL for the workflow files, Composer Audit, Dependency Review, Betterleaks, zizmor, and the unit and functional test suites. Findings are handled as described in the organisation's [policy for dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings).
 
 Update this document when a resource, an entry point or a trust assumption changes.
