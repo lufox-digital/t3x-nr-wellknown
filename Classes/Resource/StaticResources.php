@@ -56,9 +56,11 @@ final class StaticResources
         }
 
         // EXT:/absolute file reference, else treat the value as inline content.
-        $resolved = str_contains($source, ':') || str_starts_with($source, '/')
-            ? GeneralUtility::getFileAbsFileName($source)
-            : '';
+        if (str_contains($source, ':') || str_starts_with($source, '/')) {
+            $resolved = GeneralUtility::getFileAbsFileName($source);
+        } else {
+            $resolved = '';
+        }
 
         if ($resolved !== '' && is_file($resolved)) {
             return (string) file_get_contents($resolved);

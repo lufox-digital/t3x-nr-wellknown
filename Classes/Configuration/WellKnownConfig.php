@@ -75,7 +75,11 @@ final readonly class WellKnownConfig
     {
         $value = $a[$key] ?? null;
 
-        return is_array($value) ? $value : [];
+        if (is_array($value)) {
+            return $value;
+        }
+
+        return [];
     }
 
     /**
@@ -87,7 +91,11 @@ final readonly class WellKnownConfig
     {
         $value = $a[$key] ?? null;
 
-        return is_array($value) ? array_values($value) : [];
+        if (is_array($value)) {
+            return array_values($value);
+        }
+
+        return [];
     }
 
     /**
@@ -97,7 +105,11 @@ final readonly class WellKnownConfig
     {
         $value = $a[$key] ?? null;
 
-        return is_string($value) ? $value : null;
+        if (is_string($value)) {
+            return $value;
+        }
+
+        return null;
     }
 
     /**
@@ -110,7 +122,11 @@ final readonly class WellKnownConfig
             return $value;
         }
 
-        return is_numeric($value) ? (int) $value : $default;
+        if (is_numeric($value)) {
+            return (int) $value;
+        }
+
+        return $default;
     }
 
     /**
@@ -118,7 +134,11 @@ final readonly class WellKnownConfig
      */
     private static function boolOr(array $a, string $key, bool $default): bool
     {
-        return array_key_exists($key, $a) ? (bool) $a[$key] : $default;
+        if (array_key_exists($key, $a)) {
+            return (bool) $a[$key];
+        }
+
+        return $default;
     }
 
     /**
