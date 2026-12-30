@@ -68,12 +68,12 @@ value is optional; a resource is emitted only when its required fields are set::
 
     wellknown:
       security:
-        contacts: ["mailto:security@lufox.de"]   # >=1 required to emit
-        policy: "https://www.netresearch.de/security-policy"
+        contacts: ["mailto:security@example.org"]   # >=1 required to emit
+        policy: "https://www.example.org/security-policy"
         preferredLanguages: ["de", "en"]
         expiresMonths: 6                               # default 6, minimum 1
       changePassword:
-        target: "https://www.netresearch.de/mein-konto/passwort"  # required to emit
+        target: "https://www.example.org/my-account/password"  # required to emit
       gpc: true                                         # default true
       llms:
         source: "EXT:sitepackage/Resources/Public/llms.txt"  # file ref or inline text
